@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /videos/
+Disallow: /admin/
+
+Sitemap: https://ani-tamil.me/sitemap.xml
