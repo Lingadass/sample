@@ -1,0 +1,441 @@
+   /* ===== INDEX PAGE SPECIFIC OVERRIDES ===== */
+
+   /* ── Navbar ── */
+   .navbar {
+       padding: 0 20px;
+   }
+
+   .logo-area {
+       display: flex;
+       align-items: center;
+       gap: 10px;
+       text-decoration: none;
+       flex-shrink: 0;
+   }
+
+   /* Logo placeholder – swap this img src for your real logo later */
+   .logo-img {
+       width: 36px;
+       height: 36px;
+       border-radius: 8px;
+       object-fit: contain;
+       display: block;
+       /* Shown only when a real image is supplied; hidden otherwise */
+   }
+
+   .logo-img[src=""],
+   .logo-img:not([src]) {
+       display: none;
+   }
+
+   .logo-text {
+       font-size: 1.25rem;
+       font-weight: 800;
+       background: linear-gradient(135deg, var(--sky-blue), var(--purple));
+       -webkit-background-clip: text;
+       -webkit-text-fill-color: transparent;
+       background-clip: text;
+       letter-spacing: 0.5px;
+       line-height: 1.2;
+   }
+
+   .logo-text span {
+       display: block;
+       font-size: 0.7rem;
+       font-weight: 600;
+       opacity: 0.75;
+       letter-spacing: 0.3px;
+       -webkit-text-fill-color: transparent;
+       background: linear-gradient(135deg, var(--sky-blue), var(--purple));
+       -webkit-background-clip: text;
+       background-clip: text;
+   }
+
+   /* ── Hero Banner ── */
+   .hero-banner {
+       background: linear-gradient(135deg, #6b2fa0 0%, #c0395e 50%, #a0246e 100%);
+       padding: 60px 24px 50px;
+       text-align: center;
+       position: relative;
+       overflow: hidden;
+   }
+
+   .hero-banner::before {
+       content: '';
+       position: absolute;
+       inset: 0;
+       background:
+           radial-gradient(ellipse at 20% 50%, rgba(255, 255, 255, 0.06) 0%, transparent 60%),
+           radial-gradient(ellipse at 80% 30%, rgba(255, 255, 255, 0.04) 0%, transparent 50%);
+       pointer-events: none;
+   }
+
+   .hero-banner h1 {
+       font-size: clamp(2rem, 6vw, 3.2rem);
+       font-weight: 800;
+       color: #fff;
+       margin-bottom: 10px;
+       line-height: 1.15;
+       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+       animation: slideInDown 0.7s ease-out;
+   }
+
+   .hero-banner h1 .emoji {
+       display: inline-block;
+       font-size: 0.85em;
+   }
+
+   .hero-subtitle {
+       font-size: 1rem;
+       color: rgba(255, 255, 255, 0.88);
+       font-weight: 500;
+       margin-top: 4px;
+       letter-spacing: 0.3px;
+       animation: slideInUp 0.7s ease-out 0.1s both;
+   }
+
+   /* Decorative dots on hero */
+   .hero-dots {
+       position: absolute;
+       right: 40px;
+       top: 50%;
+       transform: translateY(-50%);
+       display: grid;
+       grid-template-columns: repeat(4, 8px);
+       gap: 6px;
+       opacity: 0.25;
+   }
+
+   .hero-dots span {
+       width: 8px;
+       height: 8px;
+       background: #fff;
+       border-radius: 50%;
+       display: block;
+   }
+
+   /* ── Search ── */
+   .search-wrap {
+       padding: 18px 24px 0;
+       max-width: 860px;
+       margin: 0 auto;
+       position: relative;
+       z-index: 5;
+       margin-top: -26px;
+   }
+
+   .search-box {
+       display: flex;
+       align-items: center;
+       background: #fff;
+       border-radius: 30px;
+       padding: 0 18px;
+       gap: 10px;
+       box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+       border: none;
+       height: 50px;
+   }
+
+   .search-icon {
+       font-size: 1rem;
+       flex-shrink: 0;
+       color: #888;
+   }
+
+   .search-input {
+       flex: 1;
+       border: none;
+       outline: none;
+       background: transparent;
+       font-size: 0.95rem;
+       font-family: 'Outfit', sans-serif;
+       color: #333;
+       height: 100%;
+   }
+
+   .search-input::placeholder {
+       color: #bbb;
+   }
+
+   .search-clear {
+       background: none;
+       border: none;
+       cursor: pointer;
+       font-size: 0.9rem;
+       color: #bbb;
+       display: none;
+       align-items: center;
+       justify-content: center;
+       width: 22px;
+       height: 22px;
+       flex-shrink: 0;
+       transition: color 0.2s;
+   }
+
+   .search-clear:hover {
+       color: #888;
+   }
+
+   .search-no-results {
+       display: none;
+       color: var(--text-red);
+       text-align: center;
+       margin-top: 12px;
+       font-size: 0.92rem;
+   }
+
+   /* ── Page content wrapper ── */
+   .page-wrapper {
+       max-width: 960px;
+       margin: 0 auto;
+       padding: 32px 20px 80px;
+   }
+
+   /* ── Library Section Title ── */
+   .lib-title {
+       font-size: 1.45rem;
+       font-weight: 800;
+       color: var(--text-primary);
+       margin-bottom: 4px;
+   }
+
+   .lib-subtitle {
+       font-size: 0.82rem;
+       color: var(--sky-blue);
+       margin-bottom: 20px;
+       font-weight: 500;
+   }
+
+   /* ── Anime Grid ── */
+   .anime-grid {
+       display: grid;
+       grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+       gap: 18px;
+       margin-top: 0;
+       animation: none;
+   }
+
+   /* ── Anime Card ── */
+   .anime-card {
+       border-radius: 12px;
+       overflow: hidden;
+       background: linear-gradient(145deg, rgba(15, 52, 96, 0.7), rgba(26, 26, 46, 0.9));
+       border: 1px solid var(--border-purple);
+       text-decoration: none;
+       color: inherit;
+       display: flex;
+       flex-direction: column;
+       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+           box-shadow 0.35s ease,
+           border-color 0.3s ease;
+       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+       cursor: pointer;
+       position: relative;
+       will-change: transform;
+   }
+
+   .anime-card:hover {
+       transform: translateY(-8px) scale(1.02);
+       border-color: var(--sky-blue);
+       box-shadow: 0 14px 38px rgba(135, 206, 235, 0.22), 0 0 0 1.5px var(--sky-blue);
+   }
+
+   .anime-card img {
+       width: 100%;
+       aspect-ratio: 2/3;
+       object-fit: cover;
+       display: block;
+       transition: transform 0.4s ease, opacity 0.3s ease;
+   }
+
+   .anime-card:hover img {
+       transform: scale(1.08);
+       opacity: 0.85;
+   }
+
+   .card-body {
+       padding: 10px 12px 12px;
+       background: rgba(20, 20, 40, 0.97);
+       display: flex;
+       flex-direction: column;
+       gap: 8px;
+       flex: 1;
+   }
+
+   .card-title {
+       font-size: 0.88rem;
+       font-weight: 700;
+       color: var(--text-primary);
+       line-height: 1.3;
+       display: -webkit-box;
+       -webkit-line-clamp: 2;
+       line-clamp: 2;
+       -webkit-box-orient: vertical;
+       overflow: hidden;
+   }
+
+   /* ── Dubbed / Subbed buttons ── */
+   .card-actions {
+       display: flex;
+       gap: 6px;
+       flex-wrap: wrap;
+       margin-top: auto;
+   }
+
+   .card-btn {
+       font-size: 0.65rem;
+       font-weight: 700;
+       padding: 4px 10px;
+       border-radius: 20px;
+       border: 1.5px solid;
+       text-transform: uppercase;
+       letter-spacing: 0.5px;
+       cursor: pointer;
+       background: transparent;
+       font-family: 'Outfit', sans-serif;
+       pointer-events: none;
+       white-space: nowrap;
+   }
+
+   .card-btn.dubbed {
+       color: var(--sky-blue);
+       border-color: var(--sky-blue);
+       background: rgba(135, 206, 235, 0.1);
+   }
+
+   .card-btn.subbed {
+       color: var(--purple);
+       border-color: var(--purple);
+       background: rgba(176, 108, 245, 0.1);
+   }
+
+   /* ── Coming Soon Section ── */
+   .coming-soon-section {
+       margin-top: 48px;
+   }
+
+   .coming-soon-section h2 {
+       font-size: 1.3rem;
+       font-weight: 800;
+       color: var(--text-primary);
+       margin-bottom: 4px;
+   }
+
+   .coming-soon-section .cs-subtitle {
+       font-size: 0.8rem;
+       color: var(--sky-blue);
+       margin-bottom: 18px;
+       font-weight: 500;
+   }
+
+   .coming-soon-grid {
+       display: grid;
+       grid-template-columns: repeat(auto-fill, minmax(140px, 200px));
+       gap: 18px;
+   }
+
+   .cs-card {
+       border-radius: 12px;
+       overflow: hidden;
+       border: 1.5px dashed var(--border-purple);
+       background: linear-gradient(145deg, rgba(15, 52, 96, 0.35), rgba(26, 26, 46, 0.6));
+       display: flex;
+       flex-direction: column;
+       opacity: 0.8;
+   }
+
+   .cs-card-img {
+       aspect-ratio: 2/3;
+       background: linear-gradient(135deg, rgba(176, 108, 245, 0.12), rgba(135, 206, 235, 0.06));
+       display: flex;
+       align-items: center;
+       justify-content: center;
+   }
+
+   .cs-card-img .cs-emoji {
+       font-size: 2.2rem;
+       animation: float 3s ease-in-out infinite;
+   }
+
+   .cs-card-img .cs-title-overlay {
+       font-size: 0.8rem;
+       color: var(--text-purple);
+       font-weight: 600;
+       text-align: center;
+       padding: 8px;
+   }
+
+   .cs-card-body {
+       padding: 8px 10px 12px;
+       background: rgba(20, 20, 40, 0.9);
+   }
+
+   .cs-card-name {
+       font-size: 0.78rem;
+       font-weight: 700;
+       color: var(--text-primary);
+       margin-bottom: 6px;
+   }
+
+   .cs-card-stars {
+       display: flex;
+       gap: 3px;
+   }
+
+   .cs-card-stars span {
+       width: 18px;
+       height: 4px;
+       border-radius: 2px;
+       background: rgba(176, 108, 245, 0.35);
+       display: block;
+   }
+
+   /* ── Footer ── */
+   footer {
+       text-align: center;
+       padding: 32px 20px;
+       color: rgba(232, 232, 240, 0.55);
+       font-size: 0.82rem;
+       border-top: 1px solid rgba(135, 206, 235, 0.1);
+       margin-top: 24px;
+   }
+
+   footer span {
+       color: var(--light-red);
+   }
+
+   footer .copyright {
+       margin-top: 6px;
+       font-size: 0.75rem;
+       opacity: 0.7;
+   }
+
+   footer .copy-brand {
+       color: var(--sky-blue);
+   }
+
+   /* ── Responsive ── */
+   @media (max-width: 600px) {
+       .anime-grid {
+           grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+           gap: 12px;
+       }
+
+       .hero-banner {
+           padding: 44px 16px 40px;
+       }
+
+       .hero-dots {
+           display: none;
+       }
+
+       .page-wrapper {
+           padding: 24px 14px 60px;
+       }
+   }
+
+   @media (max-width: 400px) {
+       .anime-grid {
+           grid-template-columns: repeat(2, 1fr);
+       }
+   }
